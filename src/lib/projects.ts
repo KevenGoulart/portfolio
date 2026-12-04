@@ -106,6 +106,44 @@ export const PERSONAL_PROJECTS: Project[] = [
   }
 ]
 
+// shown only on the /projects page, after the featured ones
+export const MORE_PROJECTS: Project[] = [
+  {
+    key: 'contHub',
+    title: 'ContHub',
+    image: '/conthub-app.webp',
+    tech: [
+      'Electron',
+      'Node.js',
+      'JavaScript',
+      'FFmpeg',
+      'WebRTC',
+      'WebTorrent',
+      'TMDB API',
+      'Capacitor',
+      'Android',
+      'Google Drive API'
+    ],
+    caseStudy: true
+  },
+  {
+    key: 'camp',
+    title: 'Camp',
+    image: '/camp-app.webp',
+    tech: [
+      'Electron',
+      'WebRTC',
+      'Trystero (Nostr)',
+      'JavaScript',
+      'C#',
+      'WASAPI',
+      'esbuild',
+      'electron-builder'
+    ],
+    caseStudy: true
+  }
+]
+
 export const ALL_PROJECTS_URL =
   'https://github.com/KevenGoulart?tab=repositories'
 

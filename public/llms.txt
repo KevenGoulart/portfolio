@@ -32,7 +32,9 @@
 - [GeekLog](https://geeklog.app/): social network to review and share movies, TV shows, books and games with friends, with a website and an Android app. Turborepo monorepo with a Next.js website, a NestJS (Fastify) API and a React Native (Expo) Android app; MongoDB, Prisma, Redis, Socket.IO, Bull queues, AWS S3, Stripe, Prometheus and Grafana.
 - [Cloth Showcase](https://cloth-showcase.vercel.app/) ([code](https://github.com/KevenGoulart/conversor-3d)): 3D fitting room that turns a photo of a garment into a piece dressed on a rigged 3D character. Next.js, Three.js, React Three Fiber, Drei and Blender Python scripts.
 - [NFT Marketplace](https://nft-marketplace-theta-bay-72.vercel.app/) ([code](https://github.com/KevenGoulart/nft-marketplace)): front-end NFT marketplace with catalog, cart, checkout and real-time updates, with the whole API mocked in the browser with MSW. React, Vite, TanStack Router and Query, React Hook Form, Zod, Playwright.
-- [More projects on GitHub](https://github.com/KevenGoulart?tab=repositories)
+- ContHub: Electron desktop app that turns a local movies and shows folder into a streaming-style catalog, with an FFmpeg-based player, TMDB metadata, automatic intro/credits detection, phone access over the local network, watch-together over WebRTC and an Android version (Capacitor) reading from Google Drive.
+- Camp: Electron desktop app for streaming your screen to friends over peer-to-peer WebRTC (Trystero/Nostr signaling), with tray notifications and per-app audio capture through a native C# WASAPI helper.
+- [All projects page](/projects) · [More projects on GitHub](https://github.com/KevenGoulart?tab=repositories)
 
 ## Professional projects
 

@@ -16,18 +16,20 @@ export function Panel({
 // section title on a wooden sign whose posts stand on the town street
 export function Signpost({
   id,
+  as: Heading = 'h2',
   className,
   children
 }: {
   id?: string
+  as?: 'h1' | 'h2'
   className?: string
   children: ReactNode
 }) {
   return (
     <div className={cn('signpost', className)}>
-      <h2 id={id} className="sign-board">
+      <Heading id={id} className="sign-board">
         {children}
-      </h2>
+      </Heading>
       <div className="sign-posts" aria-hidden="true">
         <span />
         <span />

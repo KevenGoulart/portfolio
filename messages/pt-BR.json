@@ -62,6 +62,35 @@
         "Testes e2e com Playwright + axe-core e auditoria de performance com Lighthouse."
       ]
     },
+    "contHub": {
+      "summary": "App de desktop que transforma a pasta de filmes e séries do computador em um catálogo estilo streaming, com player próprio, acesso pelo celular e sessões para assistir junto.",
+      "problem": "Filmes e séries guardados no PC viram uma pilha de arquivos com nomes confusos, legendas soltas e formatos que o navegador não toca. O ContHub organiza tudo em capas, temporadas e episódios e toca qualquer arquivo, no PC ou no celular.",
+      "highlights": [
+        "Electron com player próprio: o FFmpeg analisa o arquivo, extrai legendas embutidas e converte o áudio (AC3/DTS → AAC) em streaming quando o formato não é suportado.",
+        "Identificação pelo nome do arquivo e metadados do TMDB (capas, sinopse, temporadas) com cache em disco e busca em segundo plano.",
+        "Detecção automática de abertura e créditos comparando o áudio de episódios da mesma temporada, com botão para pular.",
+        "Acesso pela rede local: o celular abre o catálogo no navegador, pareado por PIN, com eventos ao vivo via Server-Sent Events e controle remoto do player do PC.",
+        "\"Assistir junto\" por WebRTC direto entre os computadores, e versão Android com Capacitor que lê os vídeos do Google Drive com login nativo (OAuth)."
+      ]
+    },
+    "camp": {
+      "summary": "App de desktop para transmitir a tela entre amigos: quem tem o Camp instalado entra na mesma sala e recebe um aviso perto do relógio quando alguém começa a transmitir.",
+      "problem": "Compartilhar a tela com amigos costuma exigir entrar numa call, e o som de todo o PC (inclusive a voz do Discord) vaza para a transmissão. O Camp fica na bandeja do sistema, avisa quando alguém entra ao vivo e deixa escolher qual som vai junto.",
+      "highlights": [
+        "Vídeo por WebRTC direto entre os PCs, sem servidor de mídia: o Trystero usa relays públicos do Nostr só para o encontro inicial, com a sinalização criptografada pela senha da sala.",
+        "O vídeo só é enviado a quem clica em \"Assistir\", o que poupa o upload de quem transmite.",
+        "Captura de áudio por aplicativo com um executável nativo em C# (process loopback do WASAPI): todo o som, tudo menos um app (ex.: Discord) ou só os apps escolhidos.",
+        "Integração com o Windows: ícone na bandeja com indicador ao vivo, balão de notificação com som e botão da barra de tarefas piscando.",
+        "Build com esbuild e instalador gerado pelo electron-builder (NSIS)."
+      ]
+    },
+    "more": "Ver todos os projetos",
+    "pageTitle": "Todos os Projetos",
+    "pageMetaTitle": "Keven Goulart — Projetos",
+    "pageMetaDescription": "Todos os projetos autorais de Keven Goulart, desenvolvedor FullStack: aplicações web, apps de desktop e mobile.",
+    "pageIntro": "Projetos que construí por conta própria, das aplicações web aos apps de desktop e mobile.",
+    "back": "Voltar ao portfólio",
+    "github": "Perfil no GitHub",
     "otherProjects": "Todos os projetos",
     "otherProjectsDescription": "Confira esses e outros projetos no meu perfil do GitHub."
   },

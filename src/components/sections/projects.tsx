@@ -1,30 +1,27 @@
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { ALL_PROJECTS_URL, PERSONAL_PROJECTS } from '@/lib/projects'
+import { PERSONAL_PROJECTS, type Project } from '@/lib/projects'
 import { ProjectCard, type ProjectCardItem } from '../project-cards'
 import { Signpost } from '../journey/pixel'
 
+// personal projects with their texts from messages/*.json (Projects.<key>)
+export function usePersonalCards(projects: Project[]): ProjectCardItem[] {
+  const t = useTranslations('Projects')
+  return projects.map(({ key, caseStudy, ...project }) => ({
+    ...project,
+    summary: t(`${key}.summary`),
+    ...(caseStudy
+      ? {
+          problem: t(`${key}.problem`),
+          highlights: t.raw(`${key}.highlights`) as string[]
+        }
+      : {})
+  }))
+}
+
 export default function Projects() {
   const t = useTranslations('Projects')
-
-  const cards: ProjectCardItem[] = [
-    ...PERSONAL_PROJECTS.map(({ key, caseStudy, ...project }) => ({
-      ...project,
-      summary: t(`${key}.summary`),
-      ...(caseStudy
-        ? {
-            problem: t(`${key}.problem`),
-            highlights: t.raw(`${key}.highlights`) as string[]
-          }
-        : {})
-    })),
-    {
-      image: '/github.webp',
-      title: t('otherProjects'),
-      summary: t('otherProjectsDescription'),
-      tech: [],
-      code: ALL_PROJECTS_URL
-    }
-  ]
+  const cards = usePersonalCards(PERSONAL_PROJECTS)
 
   return (
     <section
@@ -36,6 +33,9 @@ export default function Projects() {
       {cards.map((card) => (
         <ProjectCard key={card.title} card={card} />
       ))}
+      <Link href="/projects" className="pixel-button shrink-0 !text-lg">
+        {t('more')} ▶
+      </Link>
     </section>
   )
 }
