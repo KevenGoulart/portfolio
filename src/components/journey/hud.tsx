@@ -21,6 +21,9 @@ interface HudProps {
 export function Hud({ active, onNavigate }: HudProps) {
   const t = useTranslations('Header')
   const tJourney = useTranslations('Journey')
+  const tPresentation = useTranslations('Presentation')
+  // each locale points to its own PDF (pt-BR: currículo, en: resume)
+  const resumePdf = tPresentation('link')
   const [open, setOpen] = useState(false)
 
   const go = (id: string | null) => {
@@ -69,7 +72,9 @@ export function Hud({ active, onNavigate }: HudProps) {
       <div className="pointer-events-auto flex items-center gap-1">
         {/* the resume stays one click away anywhere along the journey */}
         <a
-          href="/resume"
+          href={resumePdf}
+          target="_blank"
+          rel="noopener noreferrer"
           className="pixel-button hidden capitalize sm:inline-flex"
         >
           <FaIdCard className="size-4" aria-hidden="true" />
@@ -94,7 +99,12 @@ export function Hud({ active, onNavigate }: HudProps) {
           className="pixel-panel pointer-events-auto absolute right-3 top-16 flex flex-col items-stretch gap-1 p-3 lg:hidden"
         >
           {links}
-          <a href="/resume" className="pixel-button capitalize sm:hidden">
+          <a
+            href={resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pixel-button capitalize sm:hidden"
+          >
             <FaIdCard className="size-4" aria-hidden="true" />
             {t('resume')}
           </a>
